@@ -1,5 +1,6 @@
-// Séance 4 : l'IA m'interroge. Partagé par la page (onglet « Ce que je sais faire ») et le deck.
+// Séance 4 : l'IA m'interroge. Partagé par l'atelier (atelier.html) et le deck.
 import { POSTES } from "./data.js";
+import { SECTEURS } from "./secteurs.js";
 
 export const FORMAT_S4 = ["Je sais ", "[ce que je sais faire]", " — preuve : ", "[un fait vécu, que quelqu’un pourrait vérifier]", " — poste : ", "[un des 8 postes]"];
 
@@ -11,25 +12,26 @@ export const EXEMPLE_S4 = {
 export const QUESTIONS_S4 = [
   "Raconte un moment récent où tu as réglé un problème, même petit : du code, du bricolage, un jeu, une association…",
   "Une fois où quelqu’un est venu te demander de l’aide : sur quoi ?",
-  "Ce que tu fais de toi-même, sans qu’on te le demande, et depuis quand.",
-  "Depuis septembre, un moment en cours ou en SAÉ où tu t’es dit « ça, je sais faire ».",
   "Une fois où tu as été fier ou fière de toi : qu’est-ce que tu as fait, toi ?",
 ];
 
-export const PROMPT_S4 = `Tu vas m’aider à dire ce que je sais faire, à partir de ce que j’ai vécu. Je suis en 1re année de BUT informatique.
+const LISTE_POSTES = POSTES.map((p) => p.nom).join(", ");
+const LISTE_SECTEURS = SECTEURS.map((s) => s.nom).join(" ; "); // certains noms contiennent une virgule
 
-Règles :
-1. Pose-moi les 5 questions ci-dessous, une seule à la fois, dans l’ordre. Attends ma réponse avant de continuer.
-2. Après chaque réponse, tu peux poser au plus une relance, toujours celle-ci : « Qu’as-tu fait, toi, précisément ? ». Ensuite, passe à la question suivante.
-3. Ne commente pas mes réponses, ne me félicite pas, ne me donne pas de conseils.
-4. Après ma réponse à la 5e question, rends exactement 3 lignes, et rien d’autre, au format :
-Je sais … — preuve : … — poste : …
-5. Le poste est l’un de ces 8 : ${POSTES.map((p) => p.nom).join(", ")}.
-
-Les 5 questions :
+// Les 4 prompts de l'atelier (atelier.html), envoyés comme messages de l'étudiant, dans l'ordre.
+export const PROMPTS_S4 = {
+  expansion: `Tu vas m’aider à trouver ce que je sais faire, à partir de ce que j’ai vécu. Je suis en 1re année de BUT informatique.
+Pose-moi ces 3 questions, une seule à la fois, dans l’ordre, en attendant ma réponse. Après chaque réponse, tu peux poser au plus une relance, toujours celle-ci : « Qu’as-tu fait, toi, précisément ? ». Ne commente pas mes réponses, ne me félicite pas.
 ${QUESTIONS_S4.map((q, i) => `${i + 1}. ${q}`).join("\n")}
-
-Commence par la question 1.`;
+Après ma 3e réponse, propose 6 compétences possibles, très différentes les unes des autres, chacune sur une ligne au format : Je sais … — preuve : … — poste : …
+Le poste est l’un de ces 8 : ${LISTE_POSTES}.
+Commence par la question 1.`,
+  convergence: `Parmi tes 6 lignes, garde les 3 dont la preuve est la plus concrète. Numérote-les de 1 à 3. Pour chacune, cite mot pour mot la phrase de mes réponses qui sert de preuve. Si aucune de mes phrases ne la prouve, écris « aucune preuve dans tes réponses ».`,
+  ciblage: (ligne) => `Voici ma compétence, corrigée par moi : « ${ligne} ».
+Propose 4 couples poste × secteur où cette compétence est à la fois utile et rare. Postes parmi : ${LISTE_POSTES}. Secteurs parmi : ${LISTE_SECTEURS}.
+Pour chaque couple, une phrase : pourquoi elle y est rare. Termine par ce que tu ne peux pas savoir sur ces secteurs.`,
+  contreEpreuve: (poste, secteur) => `Joue un recruteur exigeant qui cherche un stagiaire ${poste} dans le secteur ${secteur}. Qu’est-ce qui manque à ma compétence pour que tu y croies ? Donne 3 manques, du plus important au moins important. Puis une seule action que je peux faire cette semaine pour combler le premier.`,
+};
 
 export const ANCRAGE_S4 = [
   { question: "La double compétence, c’est…", choix: ["Coder dans deux langages", "L’informatique plus un domaine", "Occuper deux postes à la fois"], bonne: 1 },

@@ -1,0 +1,128 @@
+/* Atelier IA (séance 4) : complète style.css, même charte. */
+.atelier main { max-width: 960px; padding-bottom: 2rem; }
+.atelier section { border-bottom: 0; }
+.atelier header nav a { padding-left: 0; }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.copier, .secondaire, .pas button, select, input[type="text"], #code { min-height: 44px; }
+.copier:focus-visible, .secondaire:focus-visible, .lien:focus-visible, a:focus-visible { outline: 3px solid var(--peche); outline-offset: 2px; }
+
+.secondaire {
+  font-weight: 800;
+  background: transparent;
+  color: var(--nuit);
+  border: 2px solid var(--nuit);
+  border-radius: 10px;
+  padding: .55rem 1rem;
+  width: 100%;
+}
+.lien { background: none; border: 0; color: var(--orange); font-weight: 700; text-decoration: underline; padding: .6rem; min-height: 44px; }
+
+label { display: block; font-weight: 800; margin: .9rem 0 .3rem; }
+input:not([type]), textarea, select {
+  width: 100%;
+  border: 2px solid var(--trait);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--nuit);
+  padding: .55rem .7rem;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--orange); }
+::placeholder { color: var(--gris); opacity: .8; }
+
+/* Accueil */
+.form-code { margin-top: 1.5rem; display: grid; gap: .5rem; }
+.form-code label { margin: 0; }
+#code { font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; }
+.erreur { color: var(--orange); font-weight: 800; margin: .5rem 0; }
+
+/* Étape */
+.rappel { margin: 0 0 1rem; font-size: .85rem; border-left: 4px solid var(--orange); background: var(--carte); padding: .4rem .7rem; }
+.progression { list-style: none; padding: 0; margin: .3rem 0 .8rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; }
+.progression li { height: .45rem; border-radius: 999px; background: var(--trait); }
+.progression li.fait { background: var(--nuit); }
+.progression li.actif { background: var(--orange); }
+#nom-etape { margin: 0 0 .3rem; }
+.consigne { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; }
+.aide { font-size: .88rem; color: var(--gris); margin: .4rem 0 1rem; }
+#lancer { margin-bottom: .5rem; }
+#voir-prompt { margin: .5rem 0; }
+#voir-prompt summary, .cible2 summary, .bulle summary { cursor: pointer; font-weight: 700; padding: .6rem 0; }
+#voir-prompt .prompt { margin-top: .3rem; }
+
+/* Conversation */
+.titre-fil { margin: 1.5rem 0 .5rem; }
+.fil {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: .6rem;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+.fil:empty::before { content: "La conversation commence quand vous lancez l’étape."; color: var(--gris); font-size: .9rem; }
+.bulle { max-width: 88%; padding: .5rem .8rem; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bulle p { margin: 0; }
+.bulle.moi { align-self: flex-end; background: var(--nuit); color: var(--fond); border-bottom-right-radius: 3px; }
+.bulle.ia { align-self: flex-start; background: #fff; border: 1px solid var(--trait); border-bottom-left-radius: 3px; }
+.qui { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); }
+.bulle.moi .qui { color: var(--peche); }
+.bulle summary { padding: 0; color: var(--fond); }
+.bulle details p { margin-top: .4rem; font-size: .9rem; }
+.ecrit { font-style: italic; color: var(--gris); margin: .4rem 0; }
+#erreur-ia { background: var(--carte); border-left: 4px solid var(--orange); padding: .4rem .8rem; border-radius: 6px; }
+#erreur-ia p { margin: .3rem 0 .5rem; }
+
+.form-reponse { margin-top: .8rem; display: grid; gap: .4rem; }
+.form-reponse label { margin: 0; }
+.compteur { margin: 0; text-align: right; font-size: .85rem; font-weight: 700; color: var(--gris); }
+.compteur.trop { color: #B3261E; }
+
+/* Champs de l'étape */
+.champs { border: 1px solid var(--trait); border-radius: 10px; background: var(--carte); margin: 1.5rem 0 0; padding: .5rem 1rem 1rem; }
+.champs legend { font-family: "Domine", Georgia, serif; font-weight: 700; font-size: 1.15rem; padding: 0 .3rem; }
+.verdict { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .8rem; }
+.verdict .ligne { grid-column: 1 / -1; font-weight: 800; }
+.verdict label { margin: 0; font-weight: 700; font-size: .95rem; display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 44px; border: 2px solid var(--nuit); border-radius: 8px; background: #fff; }
+.verdict label:has(input:checked) { background: var(--nuit); color: var(--fond); }
+.verdict input { accent-color: var(--orange); }
+.case { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.case input { width: 1.3rem; height: 1.3rem; accent-color: var(--orange); }
+.liens-carte { display: flex; gap: .6rem; margin: .3rem 0 0; }
+.liens-carte a { flex: 1; text-align: center; color: var(--orange); font-weight: 800; border: 2px solid var(--orange); border-radius: 8px; padding: .55rem; min-height: 44px; }
+.cible2 { margin-top: .8rem; }
+
+.pas { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.5rem; }
+.pas button[hidden] { display: none; }
+.pas:has(#precedent[hidden]) { grid-template-columns: 1fr; }
+.passer { text-align: center; margin: .3rem 0 0; }
+
+.recommencer { text-align: center; padding: 2rem 0 1rem; border-top: 1px solid var(--trait); margin-top: 2rem; }
+#confirmer { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 22rem; margin: 0 auto; }
+#confirmer[hidden] { display: none; }
+#confirmer p { grid-column: 1 / -1; font-weight: 700; margin: 0; }
+
+@media (min-width: 900px) {
+  .atelier { font-size: 18px; }
+}
+
+/* Projection : ?demo */
+.demo .rappel { display: none; }
+.demo .fil { font-size: 1.35rem; max-height: 75vh; }
+
+/* Envoi pour l'analyse (F13) */
+.analyse { margin-top: 2rem; padding: 1rem; border: 1px solid var(--trait); border-radius: 10px; background: var(--carte); }
+.analyse h3 { margin-top: 0; }
+.apercu { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: .4rem .8rem .8rem; }
+.apercu dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.apercu .absent { color: var(--gris); font-style: italic; }
+.envoi-etat { font-weight: 800; }
+
+.atelier .prompt { color: var(--nuit); }
