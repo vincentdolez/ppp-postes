@@ -36,5 +36,5 @@ Pour chaque couple, une phrase : pourquoi elle y est rare. Termine par ce que tu
 export const ANCRAGE_S4 = [
   { question: "La double compétence, c’est…", choix: ["Coder dans deux langages", "L’informatique plus un domaine", "Occuper deux postes à la fois"], bonne: 1 },
   { question: "Tu as un badge Airbus, un bureau chez Airbus, tu travailles sur une appli Airbus. Ton contrat est signé avec Capgemini. Ton employeur est…", choix: ["Un éditeur de logiciels", "Une ESN", "Le service informatique d’Airbus"], bonne: 1 },
-  { question: "L’IA a retravaillé la phrase d’une table. Les détails qu’elle a ajoutés sur le secteur…", choix: ["Venaient des phrases du site", "Étaient devinés : elle ne sait pas s’ils sont vrais", "Étaient vérifiés sur Internet"], bonne: 1 },
+  { question: "Une IA décrit un secteur avec des détails précis et assurés. Ces détails…", choix: ["Sont vrais : elle a lu tout Internet", "Sont plausibles, mais elle ne sait pas s’ils sont vrais", "Sont faux : une IA invente toujours"], bonne: 1 },
 ];
