@@ -8,6 +8,7 @@ const ENVOI = PROXY.replace(/chat$/, "envoi");
 const CLE = "ppp-atelier-s4";
 const CLE_ENVOI = "ppp-atelier-envoi"; // un seul envoi par appareil (F13)
 const MAX = 1200;
+const MIN = 20; // en dessous, on demande un fait plutôt qu'un « jsp »
 const SEUIL_COMPTEUR = 1000;
 const VERDICTS = { vrai: "Vrai", exagere: "Exagéré", invente: "Inventé" };
 const ETAPES = [
@@ -22,7 +23,8 @@ const MSG = {
   ferme: "L’atelier est fermé. Utilisez “Copier le prompt” avec votre propre IA.",
   sature: "L’IA est saturée. Nouvel essai dans 20 secondes…",
   panne: "L’IA ne répond pas. Réessayez, ou utilisez “Copier le prompt”.",
-  horsSujet: (n) => `Message écarté : l’IA ne sert qu’à l’exercice. ${n > 1 ? `Encore ${n} messages écartés et elle vous sera coupée.` : "Encore un message écarté et elle vous sera coupée."}`,
+  tropCourt: "Un peu court. Racontez un fait, même petit : ce que vous avez fait, avec qui, comment. Pas d’exemple ? Dites-le en une phrase.",
+  horsSujet: (n) => `Message écarté. Ici, on fait l’exercice pour de vrai : répondez à la question avec un fait que vous avez vécu. ${n > 1 ? `Encore ${n} messages écartés et elle vous sera coupée.` : "Encore un message écarté et elle vous sera coupée."}`,
   quota: "Vous avez utilisé tous vos messages. Continuez avec “Copier le prompt” dans votre propre IA.",
   exclu: "Trop de messages écartés : l’IA intégrée est coupée. Continuez avec “Copier le prompt” dans votre propre IA.",
   ligneVide: "Écrivez d’abord votre ligne corrigée (étape 2).",
@@ -170,7 +172,20 @@ function remplirChamps() {
 
 const nettoyer = (s) => s.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
 
-function ajouterBulle(m) {
+// Une nouvelle réponse de l'IA s'affiche mot à mot, comme dans une messagerie d'IA.
+function ecrireAuFil(p, texte) {
+  const morceaux = texte.split(/(\s+)/);
+  let i = 0;
+  const pas = () => {
+    p.textContent += morceaux.slice(i, i + 3).join("");
+    i += 3;
+    defiler();
+    if (i < morceaux.length) setTimeout(pas, 30);
+  };
+  pas();
+}
+
+function ajouterBulle(m, anime = false) {
   const div = document.createElement("div");
   div.className = `bulle ${m.role === "user" ? "moi" : "ia"}`;
   const qui = document.createElement("span");
@@ -187,16 +202,20 @@ function ajouterBulle(m) {
     div.appendChild(d);
   } else {
     const p = document.createElement("p");
-    p.textContent = m.role === "user" ? m.content : nettoyer(m.content);
+    const texte = m.role === "user" ? m.content : nettoyer(m.content);
     div.appendChild(p);
+    if (anime && !matchMedia("(prefers-reduced-motion: reduce)").matches) ecrireAuFil(p, texte);
+    else p.textContent = texte;
   }
   bulles.set(m, div);
   $("#fil").appendChild(div);
   defiler();
 }
+// La page défile pour garder le dernier message juste au-dessus du champ de réponse, collé en bas.
 function defiler() {
-  const fil = $("#fil");
-  fil.scrollTop = fil.scrollHeight;
+  const bas = $("#fil").getBoundingClientRect().bottom + scrollY;
+  const visible = innerHeight - ($("#form-reponse")?.offsetHeight || 0) - 16;
+  if (bas - visible > scrollY) scrollTo({ top: bas - visible });
 }
 
 function montrerErreur(texte, reessayer = false) {
@@ -258,7 +277,7 @@ async function appeler(essai) {
     const m = { role: "assistant", content: res.reply, etape: etapeEnvoi };
     etat.messages.push(m);
     sauver();
-    ajouterBulle(m);
+    ajouterBulle(m, true);
   } else if (res.status === 403 && res.error === "code") {
     retirerDernier();
     attente = false;
@@ -433,6 +452,7 @@ $("#form-reponse").addEventListener("submit", (e) => {
   const champ = $("#reponse");
   const texte = champ.value.trim();
   if (!texte || texte.length > MAX || attente || ferme || !etat.envoyes[etat.etape]) return;
+  if (texte.length < MIN) return montrerErreur(MSG.tropCourt);
   champ.value = "";
   envoyer({ role: "user", content: texte, etape: etat.etape });
 });

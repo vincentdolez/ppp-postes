@@ -40,15 +40,14 @@
       <p id="lancer-aide" class="aide" hidden></p>
 
       <details id="voir-prompt">
-        <summary>Voir le prompt envoyé</summary>
+        <summary>Voir ou copier le prompt</summary>
         <pre id="texte-prompt" class="prompt"></pre>
+        <button type="button" id="copier-prompt" class="secondaire">Copier le prompt</button>
+        <p class="aide">Si l’IA ne répond pas : à coller dans votre propre IA (ChatGPT, Le Chat…), dans une même conversation pour les 4&nbsp;étapes.</p>
       </details>
-      <button type="button" id="copier-prompt" class="secondaire">Copier le prompt</button>
-      <p class="aide">À coller dans votre propre IA (ChatGPT, Le Chat…), dans une même conversation pour les 4&nbsp;étapes.</p>
 
-      <h3 class="titre-fil">La conversation</h3>
       <div id="fil" class="fil" aria-live="polite" aria-label="Conversation avec l’IA"></div>
-      <p id="ecrit" class="ecrit" hidden>L’IA écrit…</p>
+      <p id="ecrit" class="ecrit" hidden>L’IA écrit</p>
       <div id="erreur-ia" class="erreur" role="alert" hidden>
         <p id="erreur-texte"></p>
         <button type="button" id="reessayer" class="secondaire" hidden>Réessayer</button>

@@ -59,13 +59,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--o
   display: flex;
   flex-direction: column;
   gap: .6rem;
-  max-height: 65vh;
-  overflow-y: auto;
-  padding: .6rem;
-  background: var(--carte);
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  overscroll-behavior: contain;
+  margin-top: 1rem;
 }
 .fil:empty::before { content: "La conversation commence quand vous lancez l’étape."; color: var(--gris); font-size: .9rem; }
 .bulle { max-width: 88%; padding: .5rem .8rem; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -126,3 +120,11 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--o
 .envoi-etat { font-weight: 800; }
 
 .atelier .prompt { color: var(--nuit); }
+
+/* Allure de messagerie : le champ reste en bas de l'écran, la réponse s'écrit au fil de l'eau */
+.form-reponse { position: sticky; bottom: 0; z-index: 1; background: var(--fond); padding: .6rem 0 .8rem; border-top: 1px solid var(--trait); }
+.form-reponse label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.form-reponse textarea { min-height: 3.2rem; }
+.ecrit::after { content: "…"; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; animation: points 1.2s steps(4, end) infinite; }
+@keyframes points { from { width: 0; } to { width: 1.2em; } }
+@media (prefers-reduced-motion: reduce) { .ecrit::after { animation: none; } }

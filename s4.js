@@ -21,11 +21,11 @@ const LISTE_SECTEURS = SECTEURS.map((s) => s.nom).join(" ; "); // certains noms 
 // Les 4 prompts de l'atelier (atelier.html), envoyés comme messages de l'étudiant, dans l'ordre.
 export const PROMPTS_S4 = {
   expansion: `Tu vas m’aider à trouver ce que je sais faire, à partir de ce que j’ai vécu. Je suis en 1re année de BUT informatique.
-Pose-moi ces 3 questions, une seule à la fois, dans l’ordre, en attendant ma réponse. Après chaque réponse, tu peux poser au plus une relance, toujours celle-ci : « Qu’as-tu fait, toi, précisément ? ». Ne commente pas mes réponses, ne me félicite pas.
-${QUESTIONS_S4.map((q, i) => `${i + 1}. ${q}`).join("\n")}
+Interroge-moi comme dans une vraie conversation : pose-moi ces 3 questions dans l’ordre, une seule à la fois, avec tes mots, sans les numéroter, en attendant ma réponse. Après chaque réponse, tu peux poser au plus une relance, qui me demande ce que j’ai fait, moi, précisément, en reprenant un détail de ma réponse. Ne me félicite pas.
+${QUESTIONS_S4.map((q) => `- ${q}`).join("\n")}
 Après ma 3e réponse, propose 6 compétences possibles, très différentes les unes des autres, chacune sur une ligne au format : Je sais … — preuve : … — poste : …
 Le poste est l’un de ces 8 : ${LISTE_POSTES}.
-Commence par la question 1.`,
+Commence par la première question.`,
   convergence: `Parmi tes 6 lignes, garde les 3 dont la preuve est la plus concrète. Numérote-les de 1 à 3. Pour chacune, cite mot pour mot la phrase de mes réponses qui sert de preuve. Si aucune de mes phrases ne la prouve, écris « aucune preuve dans tes réponses ».`,
   ciblage: (ligne) => `Voici ma compétence, corrigée par moi : « ${ligne} ».
 Propose 4 couples poste × secteur où cette compétence est à la fois utile et rare. Postes parmi : ${LISTE_POSTES}. Secteurs parmi : ${LISTE_SECTEURS}.
