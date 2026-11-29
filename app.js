@@ -1,5 +1,6 @@
 import { DILEMMES, MAILLONS, POSTES, MATRICE, orienter } from "./data.js";
 import { D8, SECTEURS, EMPLOYEURS, PHRASE_S3, PHRASES } from "./secteurs.js";
+import { PROMPT_S4, FORMAT_S4 } from "./s4.js";
 
 const $ = (sel) => document.querySelector(sel);
 const nomPoste = Object.fromEntries(POSTES.map((p) => [p.id, p.nom]));
@@ -147,3 +148,16 @@ $("#employeurs").innerHTML = EMPLOYEURS.map(
 $("#liste-secteurs").innerHTML = SECTEURS.map(
   (s) => `<article class="fiche"><h3>${s.nom}</h3><ul>${s.besoins.map((b) => `<li>${b}</li>`).join("")}</ul></article>`
 ).join("");
+
+// Ce que je sais faire (séance 4)
+$("#texte-prompt").textContent = PROMPT_S4;
+$("#format-s4").innerHTML = phrase(FORMAT_S4);
+$("#copier").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(PROMPT_S4);
+    $("#copier").textContent = "Copié : collez-le dans votre IA";
+  } catch {
+    getSelection().selectAllChildren($("#texte-prompt"));
+    $("#copier").textContent = "Texte sélectionné : copiez-le";
+  }
+});

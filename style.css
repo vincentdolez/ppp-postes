@@ -168,3 +168,7 @@ footer a { color: var(--orange); font-weight: 800; }
   .barre { grid-template-columns: 7.5rem 1fr 1.6rem; font-size: .8rem; }
   header { position: static; }
 }
+
+/* Ce que je sais faire */
+.copier { font: inherit; font-weight: 800; background: var(--orange); color: var(--fond); border: 0; border-radius: 10px; padding: .8rem 1.2rem; width: 100%; cursor: pointer; }
+.prompt { white-space: pre-wrap; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 1rem; font: 15px/1.5 "Nunito Sans", system-ui, sans-serif; }

@@ -11,13 +11,14 @@
 </head>
 <body>
   <header>
-    <p class="surtitre">BUT informatique · R1.12 · Séances 2 et 3</p>
+    <p class="surtitre">BUT informatique · R1.12 · Séances 2 à 4</p>
     <h1>Des dilemmes aux postes</h1>
     <nav>
       <a href="#dilemmes">Mes 8 dilemmes</a>
       <a href="#calcul">Comment ça calcule</a>
       <a href="#postes">Les postes</a>
       <a href="#secteurs">Les secteurs</a>
+      <a href="#prompt">Ce que je sais faire</a>
     </nav>
   </header>
 
@@ -82,6 +83,15 @@
 
       <h3>Des secteurs, si vous n’en avez pas</h3>
       <div id="liste-secteurs" class="fiches"></div>
+    </section>
+    <section id="prompt">
+      <h2>Ce que je sais faire</h2>
+      <p>Copiez ce texte, collez-le dans votre IA (ChatGPT, Le Chat…), puis répondez à ses questions.</p>
+      <p class="avertissement"><strong>Vous parlez de vous à un service en ligne.</strong> Ni noms, ni santé, ni famille : rien que vous ne diriez pas en classe.</p>
+      <button type="button" id="copier" class="copier">Copier le texte</button>
+      <pre id="texte-prompt" class="prompt"></pre>
+      <h3>Le format</h3>
+      <p class="phrase" id="format-s4"></p>
     </section>
   </main>
 
