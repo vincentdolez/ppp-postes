@@ -512,7 +512,7 @@ function avancer(n) {
   if (n <= 4 && texte && !etat.envoyes[n] && !attente && !ferme) envoyer({ role: "user", content: texte, etape: n, prompt: true });
 }
 $("#suivant").addEventListener("click", () => complete(etat.etape) && avancer(etat.etape + 1));
-$("#passer").addEventListener("click", () => avancer(2));
+$("#passer").addEventListener("click", () => aller(2)); // secours : l'étape 1 s'est faite ailleurs, on ne relance rien
 $("#retour").addEventListener("click", () => aller(4));
 
 $("#recommencer").addEventListener("click", () => {
@@ -543,4 +543,6 @@ if (!etat.code) etat.etape = 0;
 retour = etat.etape || 1;
 etat.messages.forEach(ajouterBulle);
 remplirChamps();
+// Page rechargée pendant que l'IA répondait : proposer de réessayer.
+if (etat.messages.at(-1)?.role === "user") montrerErreur(MSG.panne, true);
 afficher();

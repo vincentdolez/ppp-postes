@@ -10,7 +10,7 @@ export const EXEMPLE_S4 = {
 };
 
 export const QUESTIONS_S4 = [
-  "Raconte un moment récent où tu as réglé un problème, même petit : du code, du bricolage, un jeu, une association…",
+  "Raconte un moment récent où tu as réglé un problème, même petit : du code, un projet de SAÉ, du bricolage, un jeu, une association…",
   "Une fois où quelqu’un est venu te demander de l’aide : sur quoi ?",
   "Une fois où tu as été fier ou fière de toi : qu’est-ce que tu as fait, toi ?",
 ];
