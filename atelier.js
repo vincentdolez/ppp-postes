@@ -40,6 +40,7 @@ const vide = () => ({
   etape: 0,
   messages: [], // { role, content, etape, prompt? }
   envoyes: {}, // n° d'étape → prompt envoyé
+  copies: {}, // n° d'étape → prompt copié pour sa propre IA (secours)
   champs: { v1: "", v2: "", v3: "", ligne: "", poste1: "", secteur1: "", poste2: "", secteur2: "", verifie: false, levier: "" },
 });
 let etat = charger();
@@ -82,8 +83,13 @@ function promptEtape(n) {
   if (n === 4) return c.poste1 && c.secteur1 ? PROMPTS_S4.contreEpreuve(c.poste1, c.secteur1) : "";
   return "";
 }
+// Les champs d'une étape n'apparaissent qu'une fois que l'IA y a répondu, ou en secours.
+function champsOuverts(n) {
+  return n === 1 || Boolean(ferme) || Boolean(etat.copies?.[n]) || etat.messages.some((m) => m.etape === n && m.role === "assistant");
+}
 function complete(n) {
   const c = etat.champs;
+  if (!champsOuverts(n)) return false;
   if (n === 1) return etat.messages.some((m) => m.etape === 1 && m.role === "assistant" && /je sais/i.test(m.content) && /preuve/i.test(m.content));
   if (n === 2) return Boolean(c.v1 && c.v2 && c.v3 && c.ligne.trim());
   if (n === 3) return Boolean(c.poste1 && c.secteur1 && c.verifie);
@@ -138,7 +144,7 @@ function afficher() {
   $("#texte-prompt").textContent = prompt;
   $("#copier-prompt").disabled = !prompt;
 
-  for (const k of [2, 3, 4]) $(`#champs-${k}`).hidden = k !== n;
+  for (const k of [2, 3, 4]) $(`#champs-${k}`).hidden = k !== n || !champsOuverts(n);
   $("#precedent").hidden = n === 1;
   $("#suivant").disabled = !complete(n);
   $("#passer-zone").hidden = n !== 1 || complete(1);
@@ -481,7 +487,11 @@ async function copier(texte, bouton, cible, libelle) {
 }
 $("#copier-prompt").addEventListener("click", (e) => {
   const texte = $("#texte-prompt").textContent;
-  if (texte) copier(texte, e.currentTarget, $("#texte-prompt"), fr("Copié : collez-le dans votre IA"));
+  if (!texte) return;
+  copier(texte, e.currentTarget, $("#texte-prompt"), fr("Copié : collez-le dans votre IA"));
+  etat.copies = { ...etat.copies, [etat.etape]: true };
+  sauver();
+  afficher();
 });
 $("#copier-carte").addEventListener("click", (e) => copier(carte(), e.currentTarget, $("#texte-carte"), "Carte copiée"));
 
@@ -495,8 +505,14 @@ function aller(n) {
   scrollTo(0, 0);
 }
 $("#precedent").addEventListener("click", () => aller(etat.etape - 1));
-$("#suivant").addEventListener("click", () => complete(etat.etape) && aller(etat.etape + 1));
-$("#passer").addEventListener("click", () => aller(2));
+// Passer à l'étape suivante lance son prompt : l'étudiant n'a pas à trouver le bouton.
+function avancer(n) {
+  aller(n);
+  const texte = promptEtape(n);
+  if (n <= 4 && texte && !etat.envoyes[n] && !attente && !ferme) envoyer({ role: "user", content: texte, etape: n, prompt: true });
+}
+$("#suivant").addEventListener("click", () => complete(etat.etape) && avancer(etat.etape + 1));
+$("#passer").addEventListener("click", () => avancer(2));
 $("#retour").addEventListener("click", () => aller(4));
 
 $("#recommencer").addEventListener("click", () => {
