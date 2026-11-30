@@ -11,6 +11,7 @@ export const SECTEURS = [
   { nom: "Transport, logistique", besoins: ["Suivi des colis en temps réel", "Tournées de livraison", "Information des voyageurs en gare"] },
   { nom: "Énergie", besoins: ["Compteurs communicants", "Équilibre entre production et consommation d’électricité", "Protection des centrales contre les cyberattaques"] },
   { nom: "Commerce", besoins: ["Site de vente en ligne", "Caisses et stocks des magasins", "Recommandations de produits"] },
+  { nom: "Services aux entreprises", besoins: ["Paie et gestion du personnel", "Support client et centre d’appels", "Comptabilité et facturation"] },
   { nom: "Agriculture", besoins: ["Capteurs d’humidité pour piloter l’irrigation", "Traçabilité d’un produit du champ au magasin", "Suivi du troupeau"] },
   { nom: "Mairie, région, État", besoins: ["Inscription à la cantine en ligne", "Réseau et ordinateurs des écoles", "Démarches en ligne accessibles à tous"] },
   { nom: "Éducation", besoins: ["Espace numérique de travail des élèves", "Notes et emplois du temps", "Inscriptions dans le supérieur"] },
