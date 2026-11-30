@@ -19,7 +19,7 @@
 
   <main>
     <section id="accueil" hidden>
-      <p class="avertissement"><strong>Vous parlez de vous à un service en ligne&nbsp;:</strong> vos messages passent par l’IA de Google (Gemini), qui vérifie aussi qu’ils restent dans le cadre de l’exercice. Ni noms, ni santé, ni famille&nbsp;: rien que vous ne diriez pas en classe.</p>
+      <p class="avertissement"><strong>Tu parles de toi à un service en ligne&nbsp;:</strong> tes messages passent par l’IA de Google (Gemini), qui vérifie aussi qu’ils restent dans le cadre de l’exercice. Ni noms, ni santé, ni famille&nbsp;: rien que tu ne dirais pas en classe.</p>
       <form id="form-code" class="form-code">
         <label for="code">Code de la classe</label>
         <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
@@ -29,7 +29,7 @@
     </section>
 
     <section id="etape" hidden>
-      <p id="rappel" class="rappel">Ni noms, ni santé, ni famille&nbsp;: rien que vous ne diriez pas en classe.</p>
+      <p id="rappel" class="rappel">Ni noms, ni santé, ni famille&nbsp;: rien que tu ne dirais pas en classe.</p>
 
       <p id="numero" class="etiquette"></p>
       <ol class="progression" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
@@ -43,7 +43,7 @@
         <summary>Voir ou copier le prompt</summary>
         <pre id="texte-prompt" class="prompt"></pre>
         <button type="button" id="copier-prompt" class="secondaire">Copier le prompt</button>
-        <p class="aide">Si l’IA ne répond pas : à coller dans votre propre IA (ChatGPT, Le Chat…), dans une même conversation pour les 4&nbsp;étapes.</p>
+        <p class="aide">Si l’IA ne répond pas : à coller dans ta propre IA (ChatGPT, Le Chat…), dans une même conversation pour les 4&nbsp;étapes.</p>
       </details>
 
       <div id="fil" class="fil" aria-live="polite" aria-label="Conversation avec l’IA"></div>
@@ -54,7 +54,7 @@
       </div>
 
       <form id="form-reponse" class="form-reponse">
-        <label for="reponse">Votre réponse</label>
+        <label for="reponse">Ta réponse</label>
         <textarea id="reponse" rows="3"></textarea>
         <p id="compteur" class="compteur" hidden></p>
         <button type="submit" id="envoyer" class="copier">Envoyer</button>
@@ -62,7 +62,7 @@
       </form>
 
       <fieldset id="champs-2" class="champs" hidden>
-        <legend>Vous jugez les 3 lignes de l’IA</legend>
+        <legend>Tu juges les 3 lignes de l’IA</legend>
         <div class="verdict" role="radiogroup" aria-labelledby="l-v1"><span id="l-v1" class="ligne">Ligne 1</span>
           <label><input type="radio" name="v1" value="vrai" data-champ="v1"> Vrai</label>
           <label><input type="radio" name="v1" value="exagere" data-champ="v1"> Exagéré</label>
@@ -117,13 +117,13 @@
       <h2>Ma carte</h2>
       <pre id="texte-carte" class="prompt"></pre>
       <button type="button" id="copier-carte" class="copier">Copier ma carte</button>
-      <p class="aide">Recopiez-la dans votre fiche de route, bloc S4.</p>
+      <p class="aide">Recopie-la dans ta fiche de route, bloc S4.</p>
 
       <section id="analyse" class="analyse" aria-labelledby="titre-analyse">
         <h3 id="titre-analyse">Aider à l’analyse de la classe (facultatif)</h3>
-        <p>Vous pouvez envoyer à Vincent, sans votre nom, ce que l’IA a proposé et vos verdicts. Vos propres réponses ne sont pas envoyées. Les envois sont analysés par une IA pour la séance 5, puis effacés.</p>
+        <p>Tu peux envoyer à Vincent, sans ton nom, ce que l’IA a proposé et tes verdicts. Tes propres réponses ne sont pas envoyées. Les envois sont analysés par une IA pour la séance 5, puis effacés.</p>
         <div id="choix-envoi">
-          <p class="rappel">Si un nom, un lieu ou un détail qui vous identifie apparaît dans les propositions de l’IA, n’envoyez pas.</p>
+          <p class="rappel">Si un nom, un lieu ou un détail qui t’identifie apparaît dans les propositions de l’IA, n’envoie pas.</p>
           <p class="etiquette">Ce qui part, et rien d’autre</p>
           <dl id="apercu" class="apercu"></dl>
           <div class="pas">
@@ -139,7 +139,7 @@
     <div class="recommencer">
       <button type="button" id="recommencer" class="lien">Tout recommencer</button>
       <div id="confirmer" hidden>
-        <p>Effacer votre conversation et vos réponses&nbsp;?</p>
+        <p>Effacer ta conversation et tes réponses&nbsp;?</p>
         <button type="button" id="oui" class="secondaire">Oui</button>
         <button type="button" id="non" class="secondaire">Non</button>
       </div>

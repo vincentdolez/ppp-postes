@@ -13,21 +13,21 @@ const SEUIL_COMPTEUR = 1000;
 const VERDICTS = { vrai: "Vrai", exagere: "Exagéré", invente: "Inventé" };
 const ETAPES = [
   null,
-  { nom: "Expansion", consigne: "L’IA vous interroge. Répondez avec des faits, même petits." },
-  { nom: "Convergence", consigne: "On trie : l’IA doit montrer d’où vient chaque ligne. Vous jugez." },
-  { nom: "Ciblage", consigne: "Ne cherchez pas à être moyen partout : trouvez où votre compétence est rare." },
-  { nom: "Contre-épreuve", consigne: "Demandez-lui de vous contredire, plutôt que de vous rassurer." },
+  { nom: "Expansion", consigne: "L’IA t’interroge. Réponds avec des faits, même petits." },
+  { nom: "Convergence", consigne: "On trie : l’IA doit montrer d’où vient chaque ligne. Tu juges." },
+  { nom: "Ciblage", consigne: "Ne cherche pas à être moyen partout : trouve où ta compétence est rare." },
+  { nom: "Contre-épreuve", consigne: "Demande-lui de te contredire, plutôt que de te rassurer." },
 ];
 const MSG = {
-  code: "Code inconnu. Vérifiez le code affiché au tableau.",
-  ferme: "L’atelier est fermé. Utilisez “Copier le prompt” avec votre propre IA.",
+  code: "Code inconnu. Vérifie le code affiché au tableau.",
+  ferme: "L’atelier est fermé. Utilise “Copier le prompt” avec ta propre IA.",
   sature: "L’IA est saturée. Nouvel essai dans 20 secondes…",
-  panne: "L’IA ne répond pas. Réessayez, ou utilisez “Copier le prompt”.",
-  tropCourt: "Un peu court. Racontez un fait, même petit : ce que vous avez fait, avec qui, comment. Pas d’exemple ? Dites-le en une phrase.",
-  horsSujet: (n) => `Message écarté. Ici, on fait l’exercice pour de vrai : répondez à la question avec un fait que vous avez vécu. ${n > 1 ? `Encore ${n} messages écartés et elle vous sera coupée.` : "Encore un message écarté et elle vous sera coupée."}`,
-  quota: "Vous avez utilisé tous vos messages. Continuez avec “Copier le prompt” dans votre propre IA.",
-  exclu: "Trop de messages écartés : l’IA intégrée est coupée. Continuez avec “Copier le prompt” dans votre propre IA.",
-  ligneVide: "Écrivez d’abord votre ligne corrigée (étape 2).",
+  panne: "L’IA ne répond pas. Réessaie, ou utilise “Copier le prompt”.",
+  tropCourt: "Un peu court. Raconte un fait, même petit : ce que tu as fait, avec qui, comment. Pas d’exemple ? Dis-le en une phrase.",
+  horsSujet: (n) => `Message écarté. Ici, on fait l’exercice pour de vrai : réponds à la question avec un fait que tu as vécu. ${n > 1 ? `Encore ${n} messages écartés et l’IA intégrée te sera coupée.` : "Encore un message écarté et l’IA intégrée te sera coupée."}`,
+  quota: "Tu as utilisé tous tes messages. Continue avec “Copier le prompt” dans ta propre IA.",
+  exclu: "Trop de messages écartés : l’IA intégrée est coupée. Continue avec “Copier le prompt” dans ta propre IA.",
+  ligneVide: "Écris d’abord ta ligne corrigée (étape 2).",
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -160,7 +160,7 @@ function majEnvoi() {
   compteur.classList.toggle("trop", long > MAX);
   const lancee = Boolean(etat.envoyes[etat.etape]);
   $("#reponse").disabled = !lancee || Boolean(ferme);
-  $("#reponse").placeholder = lancee ? "" : "Lancez d’abord l’étape.";
+  $("#reponse").placeholder = lancee ? "" : "Lance d’abord l’étape.";
   $("#envoyer").disabled = attente || Boolean(ferme) || long > MAX || !lancee;
   $("#reste").hidden = typeof etat.reste !== "number";
   $("#reste").textContent = `Messages restants : ${etat.reste}`;
@@ -196,7 +196,7 @@ function ajouterBulle(m, anime = false) {
   div.className = `bulle ${m.role === "user" ? "moi" : "ia"}`;
   const qui = document.createElement("span");
   qui.className = "qui";
-  qui.textContent = m.role === "user" ? "Vous" : "IA";
+  qui.textContent = m.role === "user" ? "Toi" : "IA";
   div.appendChild(qui);
   if (m.prompt) {
     const d = document.createElement("details");
@@ -369,10 +369,10 @@ function afficherEnvoi(message = "") {
     ["Jour", e.jour],
     ["Ce que l’IA a proposé (étape 1)", e.propositions],
     ["Lignes « aucune preuve dans tes réponses » (étape 2)", String(e.sansPreuve)],
-    ["Vos verdicts", e.verdicts.join(" · ")],
-    ["Vos cibles", e.cibles.map((x) => `${x.poste} × ${x.secteur}`).join(" ; ")],
+    ["Tes verdicts", e.verdicts.join(" · ")],
+    ["Tes cibles", e.cibles.map((x) => `${x.poste} × ${x.secteur}`).join(" ; ")],
     ["Vérifié sur la carte", e.verifieCarte ? "oui" : "non"],
-    ["Longueur de vos réponses, en caractères (pas leur texte)", e.longueursReponses.join(", ") || "aucune"],
+    ["Longueur de tes réponses, en caractères (pas leur texte)", e.longueursReponses.join(", ") || "aucune"],
     ["Mots flatteurs dans les messages de l’IA", String(e.flatterie)],
     ["Mode", e.mode],
   ];
@@ -408,7 +408,7 @@ $("#envoi-oui").addEventListener("click", async (e) => {
     afficherEnvoi();
   } else if (statut === 403 && erreur === "code") afficherEnvoi(MSG.code);
   else if (statut === 403 && erreur === "ferme") afficherEnvoi("L’envoi est fermé.");
-  else afficherEnvoi("L’envoi n’a pas abouti. Réessayez.");
+  else afficherEnvoi("L’envoi n’a pas abouti. Réessaie.");
 });
 $("#envoi-non").addEventListener("click", () => {
   envoiRefuse = true;
@@ -488,7 +488,7 @@ async function copier(texte, bouton, cible, libelle) {
 $("#copier-prompt").addEventListener("click", (e) => {
   const texte = $("#texte-prompt").textContent;
   if (!texte) return;
-  copier(texte, e.currentTarget, $("#texte-prompt"), fr("Copié : collez-le dans votre IA"));
+  copier(texte, e.currentTarget, $("#texte-prompt"), fr("Copié : colle-le dans ton IA"));
   etat.copies = { ...etat.copies, [etat.etape]: true };
   sauver();
   afficher();
